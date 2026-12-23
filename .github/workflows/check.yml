@@ -17,4 +17,16 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install -r bakery/requirements.txt
+      - run: python -m unittest discover -s tests -v
       - run: python build_preview.py
+      - name: Verify the checked-in Pages export
+        run: |
+          git diff --exit-code -- docs
+          test -z "$(git ls-files --others --exclude-standard docs)"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps chromium
+      - run: npm test

@@ -64,6 +64,8 @@ def build():
         if response.status_code != 200:
             raise RuntimeError(f"{route}: HTTP {response.status_code}")
         html = re.sub(r'\b(href|src)="(/(?!/)[^"]*)"', relative_url, response.text)
+        # Jinja control lines leave whitespace-only rows in the generated files.
+        html = "\n".join(line.rstrip() for line in html.splitlines() if line.strip()) + "\n"
         if "{{" in html or "{%" in html:
             raise ValueError(f"Unrendered template: {filename}")
         pages[filename] = PageLinks()
