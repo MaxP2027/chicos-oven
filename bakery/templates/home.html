@@ -14,13 +14,13 @@
   <div class="showcase" role="group" aria-label="Featured donuts">
     {% include 'artwork.html' %}
     {% for flavor in ['chocolate', 'cherry', 'peanut'] %}
-    <div class="feature {{ flavor }}" data-name="{{ shop.FLAVORS[flavor][0] }}"{% if not loop.first %} hidden{% endif %}>
+    <div class="feature {{ flavor }}" data-flavor="{{ flavor }}" data-name="{{ shop.FLAVORS[flavor][0] }}"{% if not loop.first %} hidden{% endif %}>
       {{ photo(flavor, shop.FLAVORS[flavor][0] ~ ' donut', loop.first) }}
     </div>
     {% endfor %}
     <div class="dial">
       <button class="circle" aria-label="Previous donut" data-step="-1" hidden>{{ icon('left') }}</button>
-      <a href="{{ url_for('donuts') }}" aria-live="polite">{{ shop.FLAVORS.chocolate[0] }}</a>
+      <a href="{{ url_for('donuts', _anchor='chocolate') }}" aria-live="polite">{{ shop.FLAVORS.chocolate[0] }}</a>
       <button class="circle" aria-label="Next donut" data-step="1" hidden>{{ icon('right') }}</button>
     </div>
   </div>
