@@ -1,30 +1,23 @@
-const header = document.querySelector('#site-header');
-const hero = document.querySelector('#hero');
-function updateHeader() {
-  if (!hero) return;
-  header.classList.toggle('compact', window.scrollY > 30);
-  header.classList.toggle('past-hero', hero.getBoundingClientRect().bottom <= 0);
+// Hide the navigation only once its disclosure button is ready to use.
+const toggle = document.querySelector('.nav-toggle');
+const navigation = document.querySelector('#navigation');
+
+function setNavigation(open) {
+  toggle.setAttribute('aria-expanded', String(open));
 }
-window.addEventListener('scroll', updateHeader, { passive: true });
-window.addEventListener('resize', updateHeader);
-updateHeader();
-const moreButton = document.querySelector('.more-toggle');
-const moreLinks = document.querySelector('#more-links');
-function closeMore() { moreButton.setAttribute('aria-expanded', 'false'); moreLinks.hidden = true; }
-moreButton.addEventListener('click', () => {
-  const opening = moreLinks.hidden;
-  moreLinks.hidden = !opening;
-  moreButton.setAttribute('aria-expanded', String(opening));
-});
-document.addEventListener('click', event => { if (!event.target.closest('.more-wrap')) closeMore(); });
-const navButton = document.querySelector('.nav-toggle');
-const nav = document.querySelector('#navigation');
-navButton.addEventListener('click', () => {
-  const opening = nav.classList.toggle('is-open');
-  navButton.setAttribute('aria-expanded', String(opening));
-});
+
+toggle.addEventListener('click', () => setNavigation(toggle.getAttribute('aria-expanded') !== 'true'));
+toggle.hidden = false;
+
 document.addEventListener('keydown', event => {
-  if (event.key !== 'Escape') return;
-  if (!moreLinks.hidden) { closeMore(); moreButton.focus(); }
-  else if (nav.classList.contains('is-open')) { nav.classList.remove('is-open'); navButton.setAttribute('aria-expanded', 'false'); navButton.focus(); }
+  if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+    setNavigation(false);
+    toggle.focus();
+  }
 });
+
+document.addEventListener('click', event => {
+  if (!toggle.contains(event.target) && !navigation.contains(event.target)) setNavigation(false);
+});
+
+window.matchMedia('(min-width: 55rem)').addEventListener('change', () => setNavigation(false));
