@@ -34,3 +34,17 @@ class BakeryTests(unittest.TestCase):
                 self.assertEqual(parsed.scheme, "https")
                 self.assertTrue(parsed.hostname)
                 self.assertIsNone(parsed.username)
+
+    def test_static_links(self):
+        from build_preview import check_links, PageLinks, relative_url
+        import re
+
+        source = '<a href="/menu#pizza">Slice</a>'
+        html = re.sub(r'\b(href|src)="(/(?!/)[^"]*)"', relative_url, source)
+        self.assertIn('href="menu.html#pizza"', html)
+        home, menu = PageLinks(), PageLinks()
+        home.feed(html)
+        with self.assertRaisesRegex(ValueError, "missing section"):
+            check_links({"index.html": home, "menu.html": menu})
+        menu.feed('<section id="pizza">')
+        check_links({"index.html": home, "menu.html": menu})
