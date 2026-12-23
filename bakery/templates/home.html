@@ -1,32 +1,72 @@
 {% extends 'base.html' %}
+{% from 'components.html' import icon, photo, stars, press, services with context %}
 {% block content %}
-<section class="hero" id="hero" aria-label="Bakery welcome">
-  {% if hero_image %}<img class="hero-image" src="{{ url_for('static', filename=hero_image) }}" alt="Freshly baked favorites from our bakery">{% endif %}
-  <div class="hero-content"><p class="eyebrow">A LITTLE JOY. FRESHLY BAKED.</p><h1>Sweet moments.<br>Made from scratch.</h1><a class="outline-link" href="{{ url_for('menu') }}">Explore the menu <span aria-hidden="true">↗</span></a></div>
-  <a class="scroll-cue" href="#chocolate">SCROLL TO DISCOVER <span aria-hidden="true">↓</span></a>
+<section class="hero wrap">
+  <div class="intro">
+    <p class="eyebrow">{{ stars() }} South Chicago, IL</p>
+    <h1>South Side<br><em>sweetness.</em></h1>
+    <p>Hand-cut donuts, scratch-made bolillos and pizza by the slice from our family bakery on 83rd Street.</p>
+    <div class="actions">
+      <a class="button" href="{{ url_for('menu') }}">Explore the menu {{ icon('right') }}</a>
+      <a class="text-link" href="{{ url_for('about-us') }}">Our story</a>
+    </div>
+  </div>
+  <div class="showcase" role="group" aria-label="Featured donuts">
+    {% include 'artwork.html' %}
+    {% for flavor in ['chocolate', 'cherry', 'peanut'] %}
+    <div class="feature {{ flavor }}" data-name="{{ shop.FLAVORS[flavor][0] }}"{% if not loop.first %} hidden{% endif %}>
+      {{ photo(flavor, shop.FLAVORS[flavor][0] ~ ' donut', loop.first) }}
+    </div>
+    {% endfor %}
+    <div class="dial">
+      <button class="circle" aria-label="Previous donut" data-step="-1" hidden>{{ icon('left') }}</button>
+      <a href="{{ url_for('donuts') }}" aria-live="polite">{{ shop.FLAVORS.chocolate[0] }}</a>
+      <button class="circle" aria-label="Next donut" data-step="1" hidden>{{ icon('right') }}</button>
+    </div>
+  </div>
 </section>
-<section class="feature" id="chocolate" aria-labelledby="chocolate-title">
-  <div class="feature-copy"><p class="eyebrow">MEET YOUR NEXT FAVORITE</p><h2 id="chocolate-title">Chocolate<br>Donut</h2><div class="accent-line"></div><a class="text-link" href="{{ url_for('donuts') }}">Discover our donuts ↗</a></div>
-  <div class="feature-image" aria-label="Space reserved for a chocolate donut image"><!-- Add your chocolate donut image here. --></div>
-</section>
-<section class="ordering" aria-label="Order from our delivery partners">
-  {# Add each bakery ordering URL and image filename below when ready.
-     Example: {'name': 'DoorDash', 'url': 'YOUR_STORE_URL', 'image': 'images/doordash.png'} #}
-  {% set partners = [
-    {'name': 'DoorDash', 'url': '', 'image': ''},
-    {'name': 'ChowNow', 'url': '', 'image': ''},
-    {'name': 'Slice', 'url': '', 'image': ''}
-  ] %}
-  <div class="ordering-grid">
-    {% for partner in partners %}
-    <a class="ordering-card" {% if partner.url %}href="{{ partner.url }}"{% else %}role="link" aria-disabled="true"{% endif %} aria-label="Order with {{ partner.name }}{{ ' (coming soon)' if not partner.url else '' }}">
-      <span class="ordering-logo">
-        {% if partner.image %}<img src="{{ url_for('static', filename=partner.image) }}" alt="{{ partner.name }}" loading="lazy">{% else %}<span>{{ partner.name }}</span>{% endif %}
-      </span>
-      <span class="ordering-caption">{{ 'Order now' if partner.url else 'Ordering link coming soon' }}{% if partner.url %} <span aria-hidden="true">↗</span>{% endif %}</span>
+
+<nav class="ribbon" aria-label="Menu categories">
+  <div class="wrap">
+    {% for key, label in [('donuts', 'Quantum Donuts™'), ('pizza', 'Pizza by the Slice'), ('bolillos', 'Bolillo Sandwiches'), ('drinks', 'Fresh Coffee')] %}
+    <a href="{{ url_for('menu', _anchor=key) }}">
+      <img src="{{ url_for('static', filename='images/' ~ key ~ '.svg') }}" width="50" height="50" alt="">
+      {{ label }}
+    </a>
+    {% endfor %}
+  </div>
+</nav>
+
+<section class="section wrap">
+  <div class="section-heading">
+    <h2>Bakery <em>favorites</em></h2>
+    <a class="text-link" href="{{ url_for('menu') }}">Full menu {{ icon('right', 19) }}</a>
+  </div>
+  <div class="picks">
+    {% for key, title, image, alt in [
+      ('donuts', 'South Chicago S’mores', 'smores', 'Chocolate donut topped with marshmallow and graham crumbs'),
+      ('pizza', 'Pepperoni pizza', 'pizza', 'Pepperoni slices with melted cheese'),
+      ('bolillos', 'Ham bolillo', 'bolillo', 'Ham and provolone on a split bolillo roll')
+    ] %}
+    <a href="{{ url_for('menu', _anchor=key) }}">
+      <div class="crop">{{ photo(image, alt, class_name=image) }}</div>
+      <h3>{{ title }} {{ icon('right') }}</h3>
     </a>
     {% endfor %}
   </div>
 </section>
-{% endblock %}
 
+<section class="story">
+  <div class="wrap split">
+    {{ photo('family', 'The original family grocery counter and bakery on 83rd Street') }}
+    <div>
+      <p class="eyebrow">The Perez family</p>
+      <h2>One oven, <em>two generations.</em></h2>
+      <p>Chico learned to bake bolillos from his dad in the back of the family grocery. Decades later, he and Lupe brought the recipe back to the same corner of 83rd and Houston.</p>
+      <a class="text-link" href="{{ url_for('about-us') }}">Read our story {{ icon('right', 20) }}</a>
+    </div>
+  </div>
+</section>
+{{ press() }}
+<div class="wrap">{{ services() }}</div>
+{% endblock %}

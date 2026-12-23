@@ -1,3 +1,19 @@
 {% extends 'base.html' %}
-{% block content %}<section class="page-content legal"><p class="eyebrow">THE DETAILS</p><h1>Privacy Policy</h1><p>Privacy policy content will be added here before the website launches.</p></section>{% endblock %}
-
+{% block content %}
+<article class="inner prose wrap">
+  <p class="eyebrow">Chico’s Oven</p>
+  <h1>{{ title }}</h1>
+  {% if page == 'privacy-policy' %}
+  <p>This site displays our menu and contact information. It has no customer accounts, payment forms or advertising trackers. Viewing these pages does not sign you up for messages.</p>
+  <h2>Hosting and links</h2>
+  <p>Our hosting provider may log requests. When you follow a link to an ordering service, map, social network or our Constant Contact signup page, that service handles your information under its own privacy policy.</p>
+  <a href="https://chicosoven.com/privacy-policy">Read the bakery’s privacy policy</a>
+  {% else %}
+  <p>The menu and photos show examples of what we bake. Prices, flavors and availability may change. Browsing the menu does not place an order.</p>
+  <h2>Ordering services</h2>
+  <p>Review your order, total, pickup or delivery time and cancellation terms with your chosen provider. Contact that service about an order placed through its website or app.</p>
+  <a href="https://chicosoven.com/terms-and-conditions">Read the bakery’s terms and conditions</a>
+  {% endif %}
+  <p>Questions? Call <a href="{{ phone_url }}">{{ shop.PHONE }}</a>.</p>
+</article>
+{% endblock %}

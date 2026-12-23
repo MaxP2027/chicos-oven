@@ -1,3 +1,35 @@
 {% extends 'base.html' %}
-{% block content %}<section class="page-content"><p class="eyebrow">FRESH FROM THE OVEN</p><h1>Menu</h1><p class="intro">Something sweet for every kind of day.</p><div class="card-grid">{% for category in ['Donuts', 'Bakery Favorites', 'Drinks'] %}<article class="card"><div class="image-space"></div><h2>{{ category }}</h2><p>Menu details coming soon.</p></article>{% endfor %}</div></section>{% endblock %}
-
+{% from 'components.html' import icon, photo, allergens, services with context %}
+{% block content %}
+<div class="wrap inner">
+  <header class="mast">
+    <p class="eyebrow">Chico’s Oven</p>
+    <h1>Our <em>menu</em></h1>
+    <p>{% if shop.RENOVATING %}The bakery is closed for renovations. {% endif %}Use these prices as a guide. Selection and prices may vary by ordering service.</p>
+  </header>
+  <nav class="jump" aria-label="Menu sections">
+    {% for key, category in shop.MENU.items() %}<a href="#{{ key }}">{{ category.name }}</a>{% endfor %}
+  </nav>
+  {% for key, category in shop.MENU.items() %}
+  <section id="{{ key }}" class="menu-section">
+    {% if key == 'drinks' %}
+    <div class="coffee"><img src="{{ url_for('static', filename='images/drinks.svg') }}" alt="" width="180" height="180"></div>
+    {% else %}
+    <div class="crop">{{ photo(category.photo, category.name, loop.first, category.photo) }}</div>
+    {% endif %}
+    <div>
+      <h2>{{ category.name }}</h2>
+      <p>{{ category.description }}</p>
+      <dl>
+        {% for item, price in category['items'] %}<div><dt>{{ item }}</dt><dd>${{ price }}</dd></div>{% endfor %}
+      </dl>
+      {% if key == 'donuts' %}
+      <a class="text-link" href="{{ url_for('donuts') }}">See all flavors {{ icon('right', 18) }}</a>
+      {% endif %}
+    </div>
+  </section>
+  {% endfor %}
+  {{ allergens() }}
+  {{ services() }}
+</div>
+{% endblock %}

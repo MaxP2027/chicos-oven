@@ -1,3 +1,38 @@
 {% extends 'base.html' %}
-{% block content %}<section class="page-content"><p class="eyebrow">LET’S TALK SWEET THINGS</p><h1>Contact Us</h1><p class="intro">We look forward to hearing from you.</p><div class="card-grid"><article class="card"><h2>Visit us</h2><p>Address coming soon.</p></article><article class="card"><h2>Say hello</h2><p>Phone and email coming soon.</p></article><article class="card"><h2>Opening hours</h2><p>Hours coming soon.</p></article></div></section>{% endblock %}
-
+{% from 'components.html' import photo, icon, services, allergens with context %}
+{% block content %}
+<div class="wrap inner">
+  <div class="split">
+    <header>
+      <p class="eyebrow">83rd &amp; Houston</p>
+      <h1>Get in <em>touch.</em></h1>
+      <address>{{ shop.ADDRESS }}<br>{{ shop.LOCALITY }}</address>
+      <a class="text-link" href="{{ shop.LINKS.directions }}">Open in Google Maps {{ icon('external', 18) }}</a>
+      {% if shop.RENOVATING %}
+      <p>Our walk-up window is closed while we renovate. Join our list for reopening news.</p>
+      {% else %}
+      <p>Call us for walk-up hours and today’s selection.</p>
+      {% endif %}
+      <div class="actions">
+        <a class="button" href="{{ phone_url }}">{{ icon('phone') }} {{ shop.PHONE }}</a>
+        <a class="text-link" href="{{ shop.LINKS.updates }}">Get updates {{ icon('external', 17) }}</a>
+      </div>
+    </header>
+    {{ photo('window', 'The Chico’s Oven walk-up window in South Chicago', true) }}
+  </div>
+  {{ services() }}
+  <section class="faq">
+    <h2>Common questions</h2>
+    <details><summary>Can I request a custom dozen?</summary>
+      <p>{% if shop.RENOVATING %}Custom orders are on hold until we reopen. {% endif %}Browse the <a href="{{ url_for('custom-donuts-gallery') }}">donut gallery</a> and call us to discuss flavors, quantities and timing.</p>
+    </details>
+    <details><summary>Is there a Chico’s Oven app?</summary>
+      <p>Find our ordering app for <a href="{{ shop.LINKS.ios }}">iPhone</a> or <a href="{{ shop.LINKS.android }}">Android</a>. Check the app for availability.</p>
+    </details>
+    <details><summary>Where can I find prices?</summary>
+      <p>Our <a href="{{ url_for('menu') }}">menu</a> lists reference prices. Ordering partners show the final price and fees before checkout.</p>
+    </details>
+  </section>
+  {{ allergens() }}
+</div>
+{% endblock %}

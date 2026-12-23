@@ -1,3 +1,25 @@
 {% extends 'base.html' %}
-{% block content %}<section class="page-content"><p class="eyebrow">BEHIND THE BAKING</p><h1>About Us</h1><p class="intro">Good things begin with a little love.</p><div class="editorial"><div><h2>Our story</h2><p>Our bakery story is coming soon.</p></div><div class="image-space"></div></div></section>{% endblock %}
-
+{% from 'components.html' import photo, press, icon with context %}
+{% block content %}
+<div class="wrap inner">
+  <div class="split">
+    <header>
+      <p class="eyebrow">Our story</p>
+      <h1>Back on <em>83rd Street.</em></h1>
+      <p>In 1977, the Perez family ran a grocery and bakery on the corner of 83rd and Houston. Francisca worked the counter. Jorge Sr. baked Mexican bread between shifts at the steel mill.</p>
+      <p>Their son Jorge Jr., better known as Chico, learned to weigh flour, crack eggs and shape bolillos alongside his dad.</p>
+    </header>
+    {{ photo('family', 'The original Perez family shop in South Chicago', true) }}
+  </div>
+  <section class="split">
+    {{ photo('window', 'The Chico’s Oven walk-up window at 83rd and Houston') }}
+    <div>
+      <h2>Same recipe. <em>Same oven.</em></h2>
+      <p>The shop closed in 1994. In July 2021, Chico and his wife Lupe opened the window again as Chico’s Oven. They used his father’s oven and the same bolillo recipe he’d brought from Mexico.</p>
+      <p>Now those rolls share the menu with hand-cut Quantum Donuts™ and cold-fermented pizza.</p>
+      <a class="text-link" href="{{ url_for('menu') }}">Explore the menu {{ icon('right', 19) }}</a>
+    </div>
+  </section>
+</div>
+{{ press() }}
+{% endblock %}

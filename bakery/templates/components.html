@@ -1,0 +1,59 @@
+{% macro icon(name, size=22) -%}
+<svg class="icon" width="{{ size }}" height="{{ size }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  {% if name == 'phone' %}<path d="M5 3h3l2 5-2.4 2a15 15 0 0 0 6.4 6.4l2-2.4 5 2v3a2 2 0 0 1-2.3 2A18.3 18.3 0 0 1 3 5.3 2 2 0 0 1 5 3Z"/>
+  {% elif name == 'menu' %}<path d="M3 6h18M3 12h18M3 18h18"/>
+  {% elif name == 'close' %}<path d="M5 5l14 14M5 19 19 5"/>
+  {% elif name == 'external' %}<path d="M5 19 19 5M6 5h13v13"/>
+  {% elif name == 'left' %}<path d="M20 12H4m7-7-7 7 7 7"/>
+  {% elif name == 'zoom' %}<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/>
+  {% else %}<path d="M3 12h18m-7-7 7 7-7 7"/>
+  {% endif %}
+</svg>
+{%- endmacro %}
+
+{% macro photo(name, alt, eager=false, class_name='') -%}
+<img class="{{ class_name }}" src="{{ url_for('static', filename='images/' ~ name ~ '.jpg') }}"
+     alt="{{ alt }}" width="720" height="540" loading="{{ 'eager' if eager else 'lazy' }}">
+{%- endmacro %}
+
+{% macro stars() -%}
+<svg width="82" height="16" viewBox="0 0 82 16" fill="currentColor" aria-hidden="true">
+  {% for x in (0, 22, 44, 66) %}<path transform="translate({{ x }})" d="m8 0 1.6 5.3L15 4l-3.8 4L15 12l-5.4-1.3L8 16l-1.6-5.3L1 12l3.8-4L1 4l5.4 1.3Z"/>{% endfor %}
+</svg>
+{%- endmacro %}
+
+{% macro allergens() %}
+<aside class="allergens">
+  <h2>Food allergies</h2>
+  <p>Our donuts, pizza and bolillos may contain eggs, milk, wheat, peanuts, tree nuts and soy. All donuts share equipment. Tell our staff about any allergies before ordering.</p>
+</aside>
+{% endmacro %}
+
+{% macro press() %}
+<section class="press wrap" aria-label="In the press">
+  <h2>In the press</h2>
+  {% for outlet, title, url in shop.PRESS %}
+  <a href="{{ url }}"><strong>{{ outlet }} {{ icon('external', 16) }}</strong>{{ title }}</a>
+  {% endfor %}
+</section>
+{% endmacro %}
+
+{% macro services() %}
+<section class="services" id="ordering">
+  <div>
+    <p class="eyebrow">Pickup &amp; delivery</p>
+    <h2>{{ 'Planning ahead?' if shop.RENOVATING else 'Order online' }}</h2>
+    {% if shop.RENOVATING %}
+    <p>Our window is closed for renovations. Browse our partners’ menus for reference and sign up to hear when we reopen.</p>
+    <a class="text-link" href="{{ shop.LINKS.updates }}">Get reopening updates {{ icon('external', 18) }}</a>
+    {% else %}
+    <p>Choose your service, check the available times, then confirm your order with the provider.</p>
+    {% endif %}
+  </div>
+  <div class="partner-list">
+    {% for name, method, url in shop.PARTNERS %}
+    <a href="{{ url }}"><strong>{{ name }}</strong><span>{{ method }}</span>{{ icon('external') }}</a>
+    {% endfor %}
+  </div>
+</section>
+{% endmacro %}
