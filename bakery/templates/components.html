@@ -13,7 +13,7 @@
 
 {% macro photo(name, alt, eager=false, class_name='') -%}
 <img class="{{ class_name }}" src="{{ url_for('static', filename='images/' ~ name ~ '.jpg') }}"
-     alt="{{ alt }}" width="720" height="540" loading="{{ 'eager' if eager else 'lazy' }}">
+     alt="{{ alt }}" width="720" height="540" loading="{{ 'eager' if eager else 'lazy' }}"{% if eager and page == 'home' %} fetchpriority="high"{% endif %}>
 {%- endmacro %}
 
 {% macro stars() -%}

@@ -218,13 +218,16 @@ address { font-style: normal; }
 .story, .allergens { background: var(--toast); }
 .split { align-items: center; }
 .split + .split { margin-top: var(--space); }
-.split img { border-radius: 20px; aspect-ratio: 4 / 3; height: auto; }
+.split img { object-position: center top; border-radius: 20px; aspect-ratio: 4 / 3; height: auto; }
 .split p + a, .mast p + a, .services p + a { margin-top: 16px; }
 .split header h1 { font-size: clamp(3rem, 6.5vw, 5.8rem); }
 .press { padding-block: 48px; align-items: center; border-bottom: 1px solid var(--rule); }
 .press h2 { font-size: clamp(2rem, 3.4vw, 3rem); }
 .press a { font-size: 1rem; }
 .press strong { display: block; font-size: 1.4rem; letter-spacing: -.02em; margin-bottom: 6px; }
+.interviews { padding-bottom: var(--space); }
+.interviews h2 { margin-bottom: 24px; font-size: 2rem; }
+.interviews span { text-align: right; }
 .inner + .press { border-top: 1px solid var(--rule); border-bottom: 0; }
 .services { padding-block: var(--space); }
 .inner .services:last-child { padding-bottom: 0; }
