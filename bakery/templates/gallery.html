@@ -1,3 +1,28 @@
 {% extends 'base.html' %}
-{% block content %}<section class="page-content"><p class="eyebrow">MADE FOR YOUR MOMENT</p><h1>Custom Donuts Gallery</h1><p class="intro">A space for your sweetest celebrations.</p><div class="card-grid gallery">{% for n in range(6) %}<div class="image-space" aria-label="Gallery image placeholder {{ n + 1 }}"></div>{% endfor %}</div></section>{% endblock %}
-
+{% from 'components.html' import photo, icon with context %}
+{% block content %}
+<div class="wrap inner">
+  <header class="mast">
+    <p class="eyebrow">Ideas for a custom dozen</p>
+    <h1>Donut <em>gallery</em></h1>
+    <p>Pick a glaze, think up a topping and call us about custom boxes.{% if shop.RENOVATING %} Orders are paused during renovations.{% endif %}</p>
+    <a href="{{ phone_url }}" class="text-link">{{ icon('phone', 18) }} {{ shop.PHONE }}</a>
+  </header>
+  <div class="gallery">
+    {% for flavor, title in [('assortment', 'An assorted box from Chico’s Oven'), ('strawberry', 'Strawberry glaze'), ('smores', 'South Chicago S’mores'), ('cherry', 'Cherry Bomb'), ('peanut', 'Peanut Overload'), ('worms', 'Dirts and Worms'), ('chocolate', 'Chocolate glazed donuts')] %}
+    <a class="crop" href="{{ url_for('static', filename='images/' ~ flavor ~ '.jpg') }}">
+      {{ photo(flavor, title, loop.index <= 3) }} {{ icon('zoom') }}
+    </a>
+    {% endfor %}
+  </div>
+</div>
+<dialog id="viewer" aria-label="Donut photo">
+  <button data-close class="circle" aria-label="Close photo">{{ icon('close') }}</button>
+  <figure>
+    <img alt="">
+    <figcaption aria-live="polite"></figcaption>
+  </figure>
+  <button data-step="-1" class="circle" aria-label="Previous photo">{{ icon('left') }}</button>
+  <button data-step="1" class="circle" aria-label="Next photo">{{ icon('right') }}</button>
+</dialog>
+{% endblock %}
