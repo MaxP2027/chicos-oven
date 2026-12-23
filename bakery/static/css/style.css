@@ -295,3 +295,18 @@ dialog [data-close] { right: 12px; top: 12px; bottom: auto; }
 dialog [data-step="1"] { right: 16px; }
 dialog [data-step="-1"] { left: 16px; }
 body:has(dialog[open]) { overflow: hidden; }
+/* Reserve room for the fixed action and avoid repeating it over the hero. */
+.header .brand { min-height: 44px; }
+.ribbon a { min-height: 44px; }
+@media (max-width: 22rem) {
+  .hero .button .icon { display: none; }
+  .partner-list a { gap: 8px; }
+  .partner-list strong { font-size: 1.15rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .circle, .button, .call, .text-link, .picks h3 {
+    transition: color 180ms ease-out, background-color 180ms ease-out;
+  }
+  .gallery img { transition: transform 240ms ease-out; }
+  .gallery a:hover img { transform: scale(1.035); }
+}

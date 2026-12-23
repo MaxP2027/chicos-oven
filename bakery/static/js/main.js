@@ -81,3 +81,12 @@ if (viewer && typeof viewer.showModal === 'function') {
     if (event.key === 'ArrowRight') display(current + 1);
   });
 }
+
+const heroAction = document.querySelector('.hero .button');
+if (heroAction && 'IntersectionObserver' in window) {
+  const quickMenu = document.querySelector('.quick');
+  const observer = new IntersectionObserver(([entry]) => {
+    quickMenu.hidden = entry.isIntersecting;
+  });
+  observer.observe(heroAction);
+}
